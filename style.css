@@ -1,0 +1,419 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe0ec 0%, #ffb6c1 50%, #ff4d6d 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  color: #4a0d1f;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---------- Floating background hearts ---------- */
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.bg-hearts span {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(255, 64, 110, 0.55);
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.screen.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary, .btn-secondary {
+  border: none;
+  cursor: pointer;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: .5px;
+  transition: all .25s ease;
+  margin-top: 22px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(201, 24, 74, .45);
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 30px rgba(201, 24, 74, .6);
+}
+.btn-secondary {
+  background: rgba(255,255,255,.85);
+  color: #c9184a;
+  border: 2px solid #ff4d6d;
+}
+.btn-secondary:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Intro Screen ---------- */
+.intro-content {
+  text-align: center;
+  animation: fadeUp 1s ease both;
+}
+.big-heart {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 18px;
+  animation: pulse 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 22px rgba(201, 24, 74, .5));
+}
+.big-heart svg { width: 100%; height: 100%; fill: #ff4d6d; }
+
+.intro-title, .intro-title-2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(201, 24, 74, .55);
+  line-height: 1.1;
+  opacity: 0;
+  animation: fadeUp 1.2s ease forwards;
+}
+.intro-title { animation-delay: .3s; }
+.intro-title-2 { animation-delay: .9s; color: #fff7fa; }
+
+.intro-sub {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  color: #fff;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 1.5s forwards;
+}
+#goLoginBtn {
+  opacity: 0;
+  animation: fadeUp 1s ease 2s forwards;
+}
+
+/* ---------- Login Screen ---------- */
+.login-card {
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  padding: 44px 36px;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(201,24,74,.35);
+  width: min(420px, 92vw);
+  text-align: center;
+  animation: popIn .6s ease both;
+}
+.login-heart {
+  font-size: 3rem;
+  color: #ff4d6d;
+  animation: pulse 1.3s ease-in-out infinite;
+}
+.login-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.2rem;
+  color: #c9184a;
+  margin-top: 4px;
+}
+.login-sub {
+  color: #7a2a3f;
+  margin: 6px 0 22px;
+  font-size: .95rem;
+}
+.input-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+#passwordInput {
+  width: 100%;
+  padding: 14px 48px 14px 18px;
+  border-radius: 50px;
+  border: 2px solid #ffc2d1;
+  background: #fff5f8;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #4a0d1f;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+#passwordInput:focus {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 0 4px rgba(255,77,109,.18);
+}
+.eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: .55;
+}
+.eye-btn:hover { opacity: 1; }
+.hint {
+  margin-top: 14px;
+  font-size: .85rem;
+  color: #b3315a;
+  font-style: italic;
+}
+.error {
+  margin-top: 10px;
+  color: #c9184a;
+  font-size: .9rem;
+  min-height: 1.2em;
+  font-weight: 600;
+}
+
+/* ---------- Name Reveal Screen ---------- */
+.name-content {
+  text-align: center;
+}
+.name-pre {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: #fff;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp .8s ease .2s forwards;
+}
+.name-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(4.5rem, 14vw, 9rem);
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 6px 24px rgba(201,24,74,.6);
+}
+.name-text span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px) rotate(-15deg);
+  animation: letterDrop .6s ease forwards;
+}
+.name-text span:nth-child(1) { animation-delay: .4s; }
+.name-text span:nth-child(2) { animation-delay: .7s; }
+.name-text span:nth-child(3) { animation-delay: 1.0s; }
+.name-text span:nth-child(4) { animation-delay: 1.3s; }
+.name-text span:nth-child(5) { animation-delay: 1.6s; }
+
+.name-sub {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  color: #fff;
+  margin-top: 8px;
+  opacity: 0;
+  animation: fadeUp .8s ease 2.1s forwards;
+}
+#goLetterBtn {
+  opacity: 0;
+  animation: fadeUp .8s ease 2.6s forwards;
+}
+
+/* ---------- Letter / Envelope ---------- */
+#screen-letter {
+  flex-direction: column;
+}
+.letter-instruction {
+  color: #fff;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  margin-bottom: 26px;
+  text-shadow: 0 2px 8px rgba(201,24,74,.4);
+  text-align: center;
+}
+.envelope-wrap {
+  perspective: 1200px;
+}
+.envelope {
+  position: relative;
+  width: min(360px, 88vw);
+  height: 240px;
+  cursor: pointer;
+  transition: transform .8s ease;
+}
+.env-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(201,24,74,.5);
+}
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: calc(min(360px, 88vw) / 2) solid transparent;
+  border-right: calc(min(360px, 88vw) / 2) solid transparent;
+  border-top: 120px solid #c9184a;
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+.env-cover {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  border-radius: 0 0 8px 8px;
+  z-index: 3;
+  clip-path: polygon(0 30%, 50% 0, 100% 30%, 100% 100%, 0 100%);
+}
+.env-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  background: #fff;
+  color: #ff4d6d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  z-index: 5;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  animation: pulse 1.5s ease-in-out infinite;
+  transition: opacity .3s;
+}
+
+/* Letter paper that pops out */
+.letter-paper {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: 92%;
+  background: linear-gradient(180deg, #fff, #fff5f8);
+  border-radius: 10px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  z-index: 2;
+  text-align: center;
+  direction: rtl;
+  font-family: 'Amiri', serif;
+  opacity: 0;
+  transition: transform 1s ease, opacity .6s ease;
+}
+.letter-greet {
+  font-size: 1.5rem;
+  color: #c9184a;
+  margin-bottom: 14px;
+}
+.letter-body {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #4a0d1f;
+}
+.letter-sign {
+  margin-top: 16px;
+  font-style: italic;
+  color: #b3315a;
+  font-size: 1rem;
+}
+
+/* Opened state */
+.envelope.opened .env-flap {
+  transform: rotateX(180deg);
+}
+.envelope.opened .env-seal {
+  opacity: 0;
+}
+.envelope.opened .letter-paper {
+  opacity: 1;
+  transform: translate(-50%, -340px) scale(1.05);
+}
+.envelope.opened {
+  transform: translateY(40px);
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Burst overlay ---------- */
+.burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+.burst span {
+  position: absolute;
+  font-size: 28px;
+  animation: burstFly 1.4s ease-out forwards;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+.login-heart { display: inline-block; }
+@keyframes letterDrop {
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+@keyframes burstFly {
+  0%   { transform: translate(0,0) scale(.4); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(360deg); opacity: 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+.shake { animation: shake .35s ease; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .login-card { padding: 32px 22px; }
+  .letter-greet { font-size: 1.3rem; }
+  .letter-body  { font-size: 1.05rem; }
+  .envelope { height: 200px; }
+  .env-flap { border-top-width: 100px; }
+}

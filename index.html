@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Love — Fatma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating background hearts -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- SCREEN 1: INTRO -->
+  <section class="screen active" id="screen-intro">
+    <div class="intro-content">
+      <div class="big-heart">
+        <svg viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23.6,0c-2.9,0-5.7,1.5-7.6,3.8C14.1,1.5,11.3,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,21.2,16,21.2 s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+      </div>
+      <h1 class="intro-title">My love for you</h1>
+      <h1 class="intro-title-2">will never end</h1>
+      <p class="intro-sub">forever &amp; always</p>
+      <button class="btn-primary" id="goLoginBtn">Enter</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: LOGIN -->
+  <section class="screen" id="screen-login">
+    <div class="login-card">
+      <div class="login-heart">♥</div>
+      <h2 class="login-title">Welcome, my love</h2>
+      <p class="login-sub">Enter the secret password to continue</p>
+      <form id="loginForm" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="Password"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="eye-btn" id="toggleEye" aria-label="Show password">👁</button>
+        </div>
+        <button type="submit" class="btn-primary">Unlock</button>
+        <p class="hint">Hint: three little words 💕</p>
+        <p class="error" id="loginError"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: NAME REVEAL -->
+  <section class="screen" id="screen-name">
+    <div class="name-content">
+      <p class="name-pre">This is all for…</p>
+      <h1 class="name-text" id="nameText">
+        <span>F</span><span>a</span><span>t</span><span>m</span><span>a</span>
+      </h1>
+      <p class="name-sub">my Batta 🦆💕</p>
+      <button class="btn-primary" id="goLetterBtn">Open your gift</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: LETTER (ENVELOPE) -->
+  <section class="screen" id="screen-letter">
+    <p class="letter-instruction">A message from me to you — click to open</p>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="env-flap"></div>
+        <div class="env-body"></div>
+        <div class="env-cover"></div>
+        <div class="env-seal">♥</div>
+
+        <div class="letter-paper" id="letterPaper">
+          <h3 class="letter-greet">حبيبتي فاطمة 🌹</h3>
+          <p class="letter-body">
+            انا عمري ما هسيبك، وعمري ما هخسرك.<br/>
+            انتِ حبيبتي، وانتِ غير أي بنت.<br/>
+            ست البنات.<br/>
+            بحبك وبموت فيكي ❤️
+          </p>
+          <p class="letter-sign">— حبيبك للأبد</p>
+        </div>
+      </div>
+    </div>
+    <button class="btn-secondary hidden" id="restartBtn">Back to start</button>
+  </section>
+
+  <!-- Heart burst overlay -->
+  <div class="burst" id="burst"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
