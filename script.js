@@ -100,6 +100,7 @@ const restartBtn  = document.getElementById("restartBtn");
 envelope.addEventListener("click", () => {
   if (envelope.classList.contains("opened")) return;
   envelope.classList.add("opened");
+  screens.letter.classList.add("envelope-open");
   const rect = envelope.getBoundingClientRect();
   heartBurst(rect.left + rect.width / 2, rect.top, 50);
   // Continuous gentle bursts to celebrate
@@ -117,6 +118,7 @@ envelope.addEventListener("click", () => {
 
 restartBtn.addEventListener("click", () => {
   envelope.classList.remove("opened");
+  screens.letter.classList.remove("envelope-open");
   restartBtn.classList.add("hidden");
   passInput.value = "";
   loginError.textContent = "";

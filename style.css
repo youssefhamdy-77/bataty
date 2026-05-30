@@ -254,6 +254,7 @@ body {
   margin-bottom: 26px;
   text-shadow: 0 2px 8px rgba(201,24,74,.4);
   text-align: center;
+  transition: opacity .5s ease, transform .5s ease;
 }
 .envelope-wrap {
   perspective: 1200px;
@@ -321,7 +322,7 @@ body {
   position: absolute;
   left: 50%;
   bottom: 20px;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(.8);
   width: 92%;
   background: linear-gradient(180deg, #fff, #fff5f8);
   border-radius: 10px;
@@ -332,6 +333,7 @@ body {
   direction: rtl;
   font-family: 'Amiri', serif;
   opacity: 0;
+  pointer-events: none;
   transition: transform 1s ease, opacity .6s ease;
 }
 .letter-greet {
@@ -360,10 +362,17 @@ body {
 }
 .envelope.opened .letter-paper {
   opacity: 1;
-  transform: translate(-50%, -340px) scale(1.05);
+  pointer-events: auto;
+  z-index: 10;
+  transform: translate(-50%, -260px) scale(1.1);
 }
 .envelope.opened {
-  transform: translateY(40px);
+  transform: translateY(140px) scale(.65);
+}
+#screen-letter.envelope-open .letter-instruction {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity .5s ease, transform .5s ease;
 }
 
 .hidden { display: none !important; }
